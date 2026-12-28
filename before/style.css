@@ -1,0 +1,11 @@
+body{margin:10px;font-family:Verdana,Arial;font-size:11px;color:#444}
+#ribbon{text-align:center;color:#fff;background:#333;padding:4px;margin-bottom:8px}
+.outer{border:3px solid #333}
+.head{background:#003366;background:linear-gradient(#0055aa,#002244);color:#fff;padding:18px;text-shadow:2px 2px 2px #000}
+.nav{background:linear-gradient(#ffffff,#bbbbbb);border-top:1px solid #fff;border-bottom:2px solid #cc0000;padding:8px;text-align:center;font-weight:bold}
+.nav a{color:#003366;text-decoration:none}.nav a:hover{color:#cc0000}
+#slider{position:relative;height:560px;overflow:hidden}#slider img{position:absolute;left:0;top:0}
+.side{background:#eeeeee}.box{border:1px solid #aaa;background:#fff;margin-bottom:12px;padding:8px}.bt{background:linear-gradient(#0055aa,#003366);color:#fff;font-weight:bold;padding:5px;margin:-8px -8px 8px}
+h2{color:#003366;font-size:16px;border-bottom:1px dashed #aaa}
+.prices{font-size:11px;border-collapse:collapse}.prices th{background:#003366;color:#fff}
+a{color:#0066cc}.foot{background:#333;color:#aaa;text-align:center;padding:10px;font-size:10px}

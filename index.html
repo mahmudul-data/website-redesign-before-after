@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website update, before and after | Sample project</title>
+<meta name="description" content="The same small company website, old and new, with measured differences.">
+<link rel="icon" href="after/img/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Archivo;src:url(after/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(after/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;color:#10212E;font:400 1.0625rem/1.55 Figtree,system-ui,sans-serif;background:#fff}
+.sample{margin:0;max-width:none;background:#10212E;color:#fff;text-align:center;font-size:.875rem;padding:.35rem}main{width:min(1100px,100% - 2.5rem);margin:0 auto;padding:3rem 0 4rem}
+h1,h2{font-family:Archivo,sans-serif;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:850;margin:0 0 1rem;max-width:16ch}h2{font-size:1.9rem;font-weight:800;margin:3.5rem 0 1rem}p{max-width:62ch}
+a.b{display:inline-block;margin:.3rem .6rem .3rem 0;padding:.7rem 1.2rem;border:3px solid #10212E;border-radius:8px;font-weight:700;color:inherit;text-decoration:none}a.b.new{background:#FFD21F}a.b:hover{background:#E9EFF0}
+.cmp{position:relative;margin:2rem 0 .8rem;border:3px solid #10212E;border-radius:10px;overflow:hidden;aspect-ratio:1366/860;--x:50%}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.cmp img+img{clip-path:inset(0 0 0 var(--x))}.cmp:after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#FFD21F}.cmp span{position:absolute;bottom:12px;background:#10212E;color:#fff;font-weight:700;padding:.25rem .7rem;border-radius:6px}.cmp span:last-of-type{right:12px}.cmp span:first-of-type{left:12px}
+input{width:100%;height:40px;accent-color:#1F6F8B}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.75rem .5rem .75rem 0;border-bottom:1px solid #A9B8BE;text-align:left}td{font-weight:700}td+td{background:#FFF3B8;padding-left:.7rem}thead th{border-bottom:3px solid #10212E}tbody th{font-weight:400}.s{color:#3F5663;font-size:.95rem}:focus-visible{outline:3px solid #1F6F8B;outline-offset:3px}li{margin:.4rem 0}
+</style>
+</head>
+<body>
+<p class="sample">Sample project - fictional company</p>
+<main>
+<h1>One workshop, two websites</h1>
+<p>Brookside Auto Repair does not exist. I built its old site with the habits of many older small company sites, then rebuilt it with the same content.</p>
+<p><a class="b" href="before/index.html">Open the old site</a><a class="b new" href="after/index.html">Open the new site</a></p>
+<div class="cmp" id="c"><img src="images/before_desktop.png" alt="Old site: narrow page, small text, table layout"><img src="images/after_desktop.png" alt="New site: clear headline, booking button and prices"><span>Old</span><span>New</span></div>
+<label for="r">Move the line</label><input id="r" type="range" min="0" max="100" value="50">
+<h2>What was measured</h2>
+<div id="t"></div>
+<p class="s">Lighthouse 12, mobile profile, simulated slow 4G, median of three runs on my own computer. Scores change a little from run to run. The raw values are in <a href="measurements.json">measurements.json</a>.</p>
+<h2>What changed</h2>
+<ul><li>The page fits phones. The old one shows a tiny desktop page.</li><li>The first screen says what you get and has one button.</li><li>Prices are the main content, in a size you can read.</li><li>Opening hours show whether the workshop is open right now.</li><li>The booking form has labels, a date picker and clear messages.</li><li>Pictures are drawn as SVG, and the slider with its library is gone.</li></ul>
+</main>
+<script>
+document.getElementById('r').oninput = e => document.getElementById('c').style.setProperty('--x', e.target.value + '%');
+fetch('measurements.json').then(r => r.json()).then(d => {
+  const a = d.pages['before/index.html'], b = d.pages['after/index.html'];
+  const rows = [['Performance score', a.perf, b.perf], ['Accessibility score', a.a11y, b.a11y], ['Best practices score', a.best, b.best], ['SEO score', a.seo, b.seo], ['Largest content visible after', a.lcp + ' s', b.lcp + ' s'], ['Downloaded', a.kb + ' KB', b.kb + ' KB']];
+  document.getElementById('t').innerHTML = '<table><thead><tr><th scope="col">Home page</th><th scope="col">Old</th><th scope="col">New</th></tr></thead><tbody>' + rows.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('') + '</tbody></table>';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brookside Auto Repair | Fixed prices, most jobs done the same day</title>
+<meta name="description" content="Small workshop on Mill Road for all makes of cars. Fixed prices for oil, brakes, tyres and winter checks.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="sample">Sample project - fictional company (new version)</p>
+<header><a class="name" href="#main">Brookside Auto Repair</a><nav aria-label="Main"><a href="#services">Prices</a><a href="#hours">Hours</a><a href="#find">Find us</a><a class="go" href="#book">Book</a></nav></header>
+<main id="main">
+<section class="hero"><div><h1>You know the price before we lift the car</h1><p>A small workshop for all makes of cars. We call you if we find something else, and most jobs are finished the same day.</p><p class="cta"><a class="plate" href="#book">Book a repair</a><span id="open" role="status"></span></p></div><img src="img/workshop.svg" width="1200" height="700" alt="Mechanic working under a car on a lift" fetchpriority="high"></section>
+<section id="services"><h2>Prices</h2><p>Parts for a normal family car, work and tax are included.</p>
+<ul class="prices">
+<li><div><h3>Oil and filter</h3><p>New oil and filter, levels checked</p></div><span class="time">40 min</span><span class="plate">$65</span></li>
+<li><div><h3>Brakes</h3><p>New front pads, discs measured</p></div><span class="time">90 min</span><span class="plate">$140</span></li>
+<li><div><h3>Tyre change</h3><p>Four wheels swapped and balanced</p></div><span class="time">45 min</span><span class="plate">$48</span></li>
+<li><div><h3>Winter check</h3><p>Battery, lights, tyres, coolant and wipers. This price ends in February</p></div><span class="time">30 min</span><span class="plate">$39</span></li>
+<li><div><h3>Fault finding</h3><p>We read the car computer and explain the result</p></div><span class="time">60 min</span><span class="plate">$75</span></li>
+</ul></section>
+<section class="band" id="book"><div class="cols"><div><h2>Book a repair</h2><p>Choose a service and a day. We confirm the time on the same day.</p><p class="small">Sample site: the form checks your input and sends nothing.</p></div>
+<form id="form" novalidate><label>Name<input name="name" autocomplete="name" required></label><label>Number plate<input name="plate" class="platein" autocapitalize="characters" autocomplete="off" required></label><label>Service<select name="service"><option>Oil and filter</option><option>Brakes</option><option>Tyre change</option><option>Winter check</option><option>Fault finding</option></select></label><label>Day<input name="day" type="date" required></label><button>Request this time</button><p id="msg" role="status"></p></form></div></section>
+<section class="cols" id="hours"><div><h2>Opening hours</h2><table><tbody><tr><th scope="row">Monday to Friday</th><td>08:00 to 18:00</td></tr><tr><th scope="row">Saturday</th><td>09:00 to 13:00</td></tr><tr><th scope="row">Sunday</th><td>Closed</td></tr></tbody></table></div>
+<div id="find"><h2>Find us</h2><p>Mill Road, between the two crossings, north of the river.</p><img src="img/map.svg" width="1200" height="700" loading="lazy" alt="Map: the workshop is on Mill Road between two crossings, north of the River Brook"></div></section>
+</main>
+<footer><p>Brookside Auto Repair does not exist. Sample redesign by Mahmudul Alam.</p></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

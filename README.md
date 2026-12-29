@@ -2,7 +2,7 @@
 
 **Sample project - fictional data**
 
-**[Open the live demo](https://chand-01.github.io/website-redesign-before-after/)**
+**[Open the live demo](https://mahmudul-data.github.io/website-redesign-before-after/)**
 
 ![Cover](images/cover.png)
 
@@ -39,4 +39,4 @@ The old version contains jQuery 1.12.4 (MIT license). Fonts: Archivo and Figtree
 <img src="images/after_phone.png" alt="After phone" width=300>
 
 ---
-Made by Mahmudul Alam, Data, Excel & Automation Specialist | Web Developer. More samples: [portfolio](https://github.com/Chand-01/portfolio)
+Made by Mahmudul Alam, Data, Excel & Automation Specialist | Web Developer. More samples: [portfolio](https://github.com/mahmudul-data/portfolio)
